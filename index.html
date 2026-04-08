@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timeless Vintage | Elegant Classic Restomods</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- Tailwind Config for Custom Colors/Fonts -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        royal: {
+                            green: '#1A2F24',
+                            gold: '#D4AF37', /* Slightly brighter gold for better visibility */
+                            goldHover: '#A88540',
+                            cream: '#FAFAF7',
+                            dark: '#111111',
+                            text: '#333333'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['Lato', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FAFAF7;
+            color: #333333;
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -2px;
+            left: 0;
+            background-color: #D4AF37;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 1s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .img-zoom {
+            overflow: hidden;
+        }
+        .img-zoom img {
+            transition: transform 0.8s ease;
+        }
+        .img-zoom:hover img {
+            transform: scale(1.05);
+        }
+        
+        /* Elegant custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAFAF7;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D4AF37;
+            border-radius: 10px;
+        }
+
+        /* Logo Pulse Animation */
+        .logo-glow {
+            filter: drop-shadow(0 0 4px rgba(212, 175, 55, 0.4));
+            transition: all 0.5s ease;
+        }
+        .group:hover .logo-glow {
+            filter: drop-shadow(0 0 12px rgba(212, 175, 55, 0.7));
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-royal-gold selection:text-white">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-500 bg-transparent py-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center">
+                <!-- Premium Logo -->
+                <a href="#" class="flex items-center gap-4 group">
+                    <div class="w-14 h-14 logo-glow">
+                        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+                            <!-- Outer Elegant Ring -->
+                            <circle cx="50" cy="50" r="46" stroke="#D4AF37" stroke-width="2" />
+                            <circle cx="50" cy="50" r="41" stroke="#D4AF37" stroke-width="0.75" stroke-dasharray="3 3" />
+                            
+                            <!-- Crown Top -->
+                            <path d="M38 32L42 22L50 27L58 22L62 32H38Z" fill="#D4AF37" />
+                            <circle cx="50" cy="18" r="2" fill="#D4AF37" />
+                            
+                            <!-- TV Monogram -->
+                            <text x="50%" y="64%" dominant-baseline="middle" text-anchor="middle" font-family="Playfair Display" font-weight="700" font-size="32" fill="#D4AF37">TV</text>
+                            
+                            <!-- Bottom Decorative Ornament -->
+                            <path d="M30 72C35 70 42 75 50 75C58 75 65 70 70 72" stroke="#D4AF37" stroke-width="1.5" stroke-linecap="round" />
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-serif font-semibold text-2xl tracking-[0.25em] leading-none text-white transition-colors duration-500" id="nav-logo-text">TIMELESS VINTAGE</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-10">
+                    <a href="#home" class="nav-link font-sans text-sm tracking-widest uppercase text-white/90 hover:text-royal-gold transition-colors nav-item">Home</a>
+                    <a href="#about" class="nav-link font-sans text-sm tracking-widest uppercase text-white/90 hover:text-royal-gold transition-colors nav-item">Heritage</a>
+                    <a href="#restomods" class="nav-link font-sans text-sm tracking-widest uppercase text-white/90 hover:text-royal-gold transition-colors nav-item">Restomods</a>
+                    <a href="#ai-architect" class="nav-link font-sans text-sm tracking-widest uppercase text-white/90 hover:text-royal-gold transition-colors nav-item">✨ AI Architect</a>
+                    <a href="#pricing" class="nav-link font-sans text-sm tracking-widest uppercase text-white/90 hover:text-royal-gold transition-colors nav-item">Pricing</a>
+                    <a href="#contact" class="px-6 py-2 border border-royal-gold text-royal-gold hover:bg-royal-gold hover:text-white font-sans text-sm uppercase tracking-widest transition-all duration-300 rounded-sm">
+                        Commission a Build
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-white hover:text-royal-gold transition-colors focus:outline-none nav-item">
+                        <i class="ph ph-list text-3xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-royal-cream absolute w-full top-full border-b border-gray-200 shadow-xl">
+            <div class="px-4 py-6 space-y-4 text-center">
+                <a href="#home" class="block font-sans text-sm tracking-widest uppercase text-royal-green hover:text-royal-gold">Home</a>
+                <a href="#about" class="block font-sans text-sm tracking-widest uppercase text-royal-green hover:text-royal-gold">Heritage</a>
+                <a href="#restomods" class="block font-sans text-sm tracking-widest uppercase text-royal-green hover:text-royal-gold">Restomods</a>
+                <a href="#ai-architect" class="block font-sans text-sm tracking-widest uppercase text-royal-green hover:text-royal-gold">✨ AI Architect</a>
+                <a href="#pricing" class="block font-sans text-sm tracking-widest uppercase text-royal-green hover:text-royal-gold">Pricing</a>
+                <a href="#contact" class="block text-royal-gold font-sans text-sm tracking-widest uppercase mt-4">Commission a Build</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Elegant Hero Banner -->
+    <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden bg-royal-green">
+        <!-- Background Image -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1584345604476-8ec5e12e42dd?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80" alt="Elegant Classic Car" class="w-full h-full object-cover object-center opacity-80" />
+            <!-- Soft gradient overlay for elegance -->
+            <div class="absolute inset-0 bg-gradient-to-b from-royal-green/80 via-royal-green/40 to-royal-green/90"></div>
+        </div>
+
+        <div class="relative z-10 max-w-5xl mx-auto px-4 text-center mt-20">
+            <div class="reveal">
+                <span class="block font-sans text-royal-gold tracking-[0.3em] text-xs uppercase mb-6">Bespoke Automotive Craftsmanship</span>
+                <h1 class="text-5xl md:text-7xl lg:text-8xl font-serif font-medium text-white leading-tight mb-6">
+                    Puraani Rooh.<br>
+                    <span class="italic font-light text-royal-gold">Naya Dil.</span>
+                </h1>
+                <p class="text-lg text-white/80 font-light max-w-2xl mx-auto mb-10 leading-relaxed">
+                    We marry the timeless elegance of vintage coachbuilding with cutting-edge modern engineering. Experience the golden era of motoring with the reliability and performance of today.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-6 justify-center">
+                    <a href="#restomods" class="px-8 py-4 bg-royal-gold text-white font-sans text-sm uppercase tracking-widest hover:bg-royal-goldHover transition-colors rounded-sm">
+                        View Restomods
+                    </a>
+                    <a href="#pricing" class="px-8 py-4 bg-transparent border border-white/30 text-white font-sans text-sm uppercase tracking-widest hover:border-royal-gold hover:text-royal-gold transition-colors rounded-sm">
+                        View Pricing
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll Down Indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce z-10">
+            <a href="#about" class="text-white/50 hover:text-royal-gold transition-colors">
+                <i class="ph ph-arrow-down text-2xl"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- About / Heritage Section -->
+    <section id="about" class="py-24 bg-royal-cream overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                <div class="order-2 lg:order-1 reveal">
+                    <h2 class="font-sans text-royal-gold tracking-[0.2em] text-xs uppercase mb-4">Our Royal Heritage</h2>
+                    <h3 class="text-4xl md:text-5xl font-serif text-royal-green mb-8 leading-tight">Mastery in Every <br><span class="italic">Detail</span></h3>
+                    
+                    <p class="text-royal-text/70 mb-6 font-light leading-relaxed text-lg">
+                        At Timeless Vintage, founded by Tanupriya Regar in the historic city of Jaipur, we do not merely restore cars; we resurrect their royal legacy. Drawing inspiration from the grand vintage motor rallies of Rajasthan and the magnificent collections of the Maharajas, we honor the timeless lines drawn by master designers of the past.
+                    </p>
+                    <p class="text-royal-text/70 mb-6 font-light leading-relaxed text-lg">
+                        Our master artisans utilize generations-old coachbuilding techniques—hand-beating metal panels, sourcing exceptionally rare period-correct parts, and applying flawless concours-quality finishes. We seamlessly blend this heritage craftsmanship with cutting-edge modern engineering.
+                    </p>
+                    <p class="text-royal-text/70 mb-8 font-light leading-relaxed text-lg">
+                        From integrating state-of-the-art EV drivetrains into classic silhouettes, to hand-stitching modern ergonomic interiors using premium heritage leathers, every single commission is a bespoke masterpiece tailored to its owner's exact vision.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-6 md:gap-10 border-l-2 border-royal-gold pl-6 mt-10">
+                        <div>
+                            <h4 class="text-3xl font-serif text-royal-green mb-1">200<span class="text-royal-gold">+</span></h4>
+                            <p class="text-[10px] md:text-xs text-royal-text/60 uppercase tracking-widest">Commissions</p>
+                        </div>
+                        <div>
+                            <h4 class="text-3xl font-serif text-royal-green mb-1">15<span class="text-royal-gold">+</span></h4>
+                            <p class="text-[10px] md:text-xs text-royal-text/60 uppercase tracking-widest">Years Expertise</p>
+                        </div>
+                        <div>
+                            <h4 class="text-3xl font-serif text-royal-green mb-1">100<span class="text-royal-gold">%</span></h4>
+                            <p class="text-[10px] md:text-xs text-royal-text/60 uppercase tracking-widest">Bespoke</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Rich Grid Image Gallery (Guaranteed to show perfectly on all devices) -->
+                <div class="order-1 lg:order-2 grid grid-cols-2 gap-4 md:gap-6 reveal w-full mt-8 lg:mt-0">
+                    <div class="space-y-4 md:space-y-6 mt-8 md:mt-12">
+                        <div class="img-zoom rounded-sm shadow-xl overflow-hidden h-48 md:h-64 bg-royal-green">
+                            <img src="https://images.unsplash.com/photo-1511407397940-d57f68e81203?auto=format&fit=crop&w=800&q=80" alt="Classic Exterior Craftsmanship" class="w-full h-full object-cover">
+                        </div>
+                        <div class="img-zoom rounded-sm shadow-xl overflow-hidden h-32 md:h-48 relative bg-royal-green">
+                            <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=800&q=80" alt="Bespoke Leather Interior" class="w-full h-full object-cover">
+                            <!-- Elegant Badge integrated into the grid -->
+                            <div class="absolute bottom-3 left-3 bg-white/95 backdrop-blur-sm p-3 shadow-lg rounded-sm max-w-[130px] hidden sm:block">
+                                <i class="ph ph-crown text-xl text-royal-gold mb-1"></i>
+                                <p class="font-serif italic text-royal-green text-[10px] leading-tight">Flawless execution.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="space-y-4 md:space-y-6">
+                        <div class="img-zoom rounded-sm shadow-xl overflow-hidden h-32 md:h-48 bg-royal-green">
+                            <img src="https://images.unsplash.com/photo-1600661653561-629509216228?auto=format&fit=crop&w=800&q=80" alt="Engine Restoration" class="w-full h-full object-cover">
+                        </div>
+                        <div class="img-zoom rounded-sm shadow-xl overflow-hidden h-48 md:h-64 bg-royal-green">
+                            <img src="https://images.unsplash.com/photo-1554652233-04d3e5e483e5?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=800&q=80'" alt="Royal Classic Design" class="w-full h-full object-cover">
+                        </div>
+                        <div class="img-zoom rounded-sm shadow-xl overflow-hidden h-32 md:h-40 bg-royal-green">
+                            <img src="https://images.unsplash.com/photo-1510906353982-1e9d1e345479?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://images.unsplash.com/photo-1586968037064-28ab1c862372?auto=format&fit=crop&w=800&q=80'" alt="Royal Classic Vintage" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Restomods Portfolio -->
+    <section id="restomods" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-sans text-royal-gold tracking-[0.2em] text-xs uppercase mb-4">The Portfolio</h2>
+                <h3 class="text-4xl md:text-5xl font-serif text-royal-green mb-6">Reimagined Classics</h3>
+                <p class="text-royal-text/60 max-w-2xl mx-auto font-light text-lg">
+                    Discover how we seamlessly integrate modern technology, performance, and comfort into iconic vintage bodies without sacrificing their historical soul.
+                </p>
+            </div>
+
+            <!-- 6 Items Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Restomod 1 -->
+                <div class="group reveal cursor-pointer">
+                    <div class="relative h-[350px] img-zoom rounded-sm mb-6 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://images.unsplash.com/photo-1511407397940-d57f68e81203?auto=format&fit=crop&w=800&q=80'" alt="EV Converted E-Type" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors duration-500"></div>
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-sm">
+                            <span class="text-[10px] font-sans tracking-widest uppercase text-royal-green font-bold">EV Powertrain</span>
+                        </div>
+                    </div>
+                    <h4 class="text-2xl font-serif text-royal-green mb-2 group-hover:text-royal-gold transition-colors">The Electrified E-Type</h4>
+                    <p class="text-royal-text/70 font-light text-sm leading-relaxed mb-4">
+                        A pristine 1960s Jaguar E-Type, meticulously restored and fitted with a completely silent, zero-emission 400hp electric drivetrain.
+                    </p>
+                </div>
+
+                <!-- Restomod 2 -->
+                <div class="group reveal cursor-pointer" style="transition-delay: 100ms;">
+                    <div class="relative h-[350px] img-zoom rounded-sm mb-6 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1511407397940-d57f68e81203?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=800&q=80'" alt="LS Swapped Vintage" class="w-full h-full object-cover">
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-sm">
+                            <span class="text-[10px] font-sans tracking-widest uppercase text-royal-green font-bold">Modern V8 & Air-Ride</span>
+                        </div>
+                    </div>
+                    <h4 class="text-2xl font-serif text-royal-green mb-2 group-hover:text-royal-gold transition-colors">The Phantom LS</h4>
+                    <p class="text-royal-text/70 font-light text-sm leading-relaxed mb-4">
+                        A majestic 1950s classic transformed into a reliable daily driver. Features a brand new GM LS3 V8 engine and adaptive air-ride suspension.
+                    </p>
+                </div>
+
+                <!-- Restomod 3 (The Grand Tourer) -->
+                <div class="group reveal cursor-pointer" style="transition-delay: 200ms;">
+                    <div class="relative h-[350px] img-zoom rounded-sm mb-6 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://images.unsplash.com/photo-1532983330958-4b32bbe9cb0c?auto=format&fit=crop&w=800&q=80'" alt="Bespoke Interior" class="w-full h-full object-cover">
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-sm">
+                            <span class="text-[10px] font-sans tracking-widest uppercase text-royal-green font-bold">Bespoke Tech Cabin</span>
+                        </div>
+                    </div>
+                    <h4 class="text-2xl font-serif text-royal-green mb-2 group-hover:text-royal-gold transition-colors">The Grand Tourer</h4>
+                    <p class="text-royal-text/70 font-light text-sm leading-relaxed mb-4">
+                        While the exterior remains period-correct, the interior boasts modern climate control, invisible Bluetooth audio, and hand-stitched Nappa leather seats.
+                    </p>
+                </div>
+
+                <!-- Restomod 4 (Midnight Fastback) -->
+                <div class="group reveal cursor-pointer">
+                    <div class="relative h-[350px] img-zoom rounded-sm mb-6 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1588127333419-b9d7de223dcf?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=800&q=80'" alt="Custom Mustang" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors duration-500"></div>
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-sm">
+                            <span class="text-[10px] font-sans tracking-widest uppercase text-royal-green font-bold">Track Ready</span>
+                        </div>
+                    </div>
+                    <h4 class="text-2xl font-serif text-royal-green mb-2 group-hover:text-royal-gold transition-colors">Midnight Fastback</h4>
+                    <p class="text-royal-text/70 font-light text-sm leading-relaxed mb-4">
+                        With custom coilover suspension and modern disc brakes, this 1968 Fastback performs equally well on the track and the street.
+                    </p>
+                </div>
+
+                <!-- Restomod 5 -->
+                <div class="group reveal cursor-pointer" style="transition-delay: 100ms;">
+                    <div class="relative h-[350px] img-zoom rounded-sm mb-6 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1503370339569-42b47e221191?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=800&q=80'" alt="Porsche Restomod" class="w-full h-full object-cover">
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-sm">
+                            <span class="text-[10px] font-sans tracking-widest uppercase text-royal-green font-bold">Flat-6 Tuned</span>
+                        </div>
+                    </div>
+                    <h4 class="text-2xl font-serif text-royal-green mb-2 group-hover:text-royal-gold transition-colors">Stuttgart Outlaw</h4>
+                    <p class="text-royal-text/70 font-light text-sm leading-relaxed mb-4">
+                        Classic German engineering brought to life with modern EFI (Electronic Fuel Injection) and a custom exhaust system.
+                    </p>
+                </div>
+
+                <!-- Restomod 6 (Desert Roadster) -->
+                <div class="group reveal cursor-pointer" style="transition-delay: 200ms;">
+                    <div class="relative h-[350px] img-zoom rounded-sm mb-6 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1493238792000-8113da705763?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://images.unsplash.com/photo-1532983330958-4b32bbe9cb0c?auto=format&fit=crop&w=800&q=80'" alt="Classic Roadster" class="w-full h-full object-cover">
+                        <div class="absolute top-4 right-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-sm">
+                            <span class="text-[10px] font-sans tracking-widest uppercase text-royal-green font-bold">Touring Spec</span>
+                        </div>
+                    </div>
+                    <h4 class="text-2xl font-serif text-royal-green mb-2 group-hover:text-royal-gold transition-colors">Desert Roadster</h4>
+                    <p class="text-royal-text/70 font-light text-sm leading-relaxed mb-4">
+                        Built for long journeys across the roads of Rajasthan. It features an upgraded cooling system and comfortable touring suspension.
+                    </p>
+                </div>
+
+            </div>
+            
+            <div class="text-center mt-12 reveal">
+                <a href="#contact" class="inline-flex items-center gap-2 text-royal-gold text-sm font-sans uppercase tracking-widest hover:text-royal-green transition-colors border-b border-royal-gold pb-1">
+                    Discuss Your Vehicle <i class="ph ph-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-24 bg-royal-green relative border-y border-royal-gold/20 overflow-hidden">
+        <!-- Subtle Vintage Garage Background Image -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1605553258832-72365bbca114?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80" alt="Garage Texture" class="w-full h-full object-cover opacity-[0.05] mix-blend-overlay grayscale">
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-sans text-royal-gold tracking-[0.2em] text-xs uppercase mb-4">Your Investment</h2>
+                <h3 class="text-4xl md:text-5xl font-serif text-white mb-6">Commission Tiers</h3>
+                <p class="text-white/70 max-w-2xl mx-auto font-light text-lg">
+                    Every vehicle is unique, and all pricing is bespoke to your specific vision. Below are the starting investments for our signature levels of transformation.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Tier 1: EV Converted -->
+                <div class="bg-royal-green border border-white/10 hover:border-royal-gold transition-all duration-500 reveal group flex flex-col overflow-hidden rounded-sm">
+                    <div class="h-48 w-full overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=800&q=80'" alt="EV Converted Type" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-royal-dark/40 group-hover:bg-transparent transition-colors duration-500"></div>
+                    </div>
+                    <div class="p-8 flex flex-col flex-grow">
+                        <h4 class="text-2xl font-serif text-white mb-2">EV Converted Type</h4>
+                        <p class="text-royal-gold font-sans tracking-wider text-sm mb-6">Starting at ₹18,00,000</p>
+                        <p class="text-white/60 font-light text-sm mb-8 leading-relaxed h-20">
+                            A completely silent, zero-emission electric drivetrain seamlessly integrated into your classic vehicle, offering instant torque and modern reliability.
+                        </p>
+                        <ul class="space-y-4 mb-10">
+                            <li class="flex items-start gap-3 text-white/80 font-light text-sm">
+                                <i class="ph ph-check text-royal-gold mt-1"></i> 400hp+ Electric Motor
+                            </li>
+                            <li class="flex items-start gap-3 text-white/80 font-light text-sm">
+                                <i class="ph ph-check text-royal-gold mt-1"></i> High-capacity Battery Pack
+                            </li>
+                        </ul>
+                        <div class="mt-auto">
+                            <a href="#contact" class="block w-full py-3 text-center border border-white/20 text-white hover:bg-white hover:text-royal-green transition-colors uppercase tracking-widest text-xs font-sans">
+                                Discuss EV Build
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tier 2: LS Swapped Vintage (Matched with other tiers) -->
+                <div class="bg-royal-green border border-white/10 hover:border-royal-gold transition-all duration-500 reveal group flex flex-col overflow-hidden rounded-sm" style="transition-delay: 100ms;">
+                    <div class="h-48 w-full overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1520050725597-285d3420cc5b?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://images.unsplash.com/photo-1511407397940-d57f68e81203?auto=format&fit=crop&w=800&q=80'" alt="LS Swapped Vintage" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-royal-dark/40 group-hover:bg-transparent transition-colors duration-500"></div>
+                    </div>
+                    <div class="p-8 flex flex-col flex-grow">
+                        <h4 class="text-2xl font-serif text-white mb-2">LS Swapped Vintage</h4>
+                        <p class="text-royal-gold font-sans tracking-wider text-sm mb-6 flex items-center gap-2">Starting at ₹25,00,000 <span class="bg-royal-gold text-white text-[9px] px-2 py-0.5 rounded-full uppercase font-bold">Most Popular</span></p>
+                        <p class="text-white/60 font-light text-sm mb-8 leading-relaxed h-20">
+                            Classic aesthetics paired with modern GM V8 reliability, offering raw power, aggressive exhaust notes, and unmatched daily drivability.
+                        </p>
+                        <ul class="space-y-4 mb-10">
+                            <li class="flex items-start gap-3 text-white/80 font-light text-sm">
+                                <i class="ph ph-check text-royal-gold mt-1"></i> Modern LS Crate Engine
+                            </li>
+                            <li class="flex items-start gap-3 text-white/80 font-light text-sm">
+                                <i class="ph ph-check text-royal-gold mt-1"></i> Updated Transmission
+                            </li>
+                        </ul>
+                        <div class="mt-auto">
+                            <a href="#contact" class="block w-full py-3 text-center border border-white/20 text-white hover:bg-white hover:text-royal-green transition-colors uppercase tracking-widest text-xs font-sans">
+                                Discuss LS Swap
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tier 3: Modern V8 & Air Ride -->
+                <div class="bg-royal-green border border-white/10 hover:border-royal-gold transition-all duration-500 reveal group flex flex-col overflow-hidden rounded-sm" style="transition-delay: 200ms;">
+                    <div class="h-48 w-full overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=800&q=80'" alt="Modern V8 & Air Ride" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-royal-dark/40 group-hover:bg-transparent transition-colors duration-500"></div>
+                    </div>
+                    <div class="p-8 flex flex-col flex-grow">
+                        <h4 class="text-2xl font-serif text-white mb-2">Modern V8 & Air Ride</h4>
+                        <p class="text-royal-gold font-sans tracking-wider text-sm mb-6">Starting at ₹35,00,000</p>
+                        <p class="text-white/60 font-light text-sm mb-8 leading-relaxed h-20">
+                            The ultimate cruiser. A flawless blend of thunderous V8 performance and an adaptive, cloud-like adjustable air suspension system.
+                        </p>
+                        <ul class="space-y-4 mb-10">
+                            <li class="flex items-start gap-3 text-white/80 font-light text-sm">
+                                <i class="ph ph-check text-royal-gold mt-1"></i> Performance V8 Upgrade
+                            </li>
+                            <li class="flex items-start gap-3 text-white/80 font-light text-sm">
+                                <i class="ph ph-check text-royal-gold mt-1"></i> Fully Adjustable Air Ride
+                            </li>
+                        </ul>
+                        <div class="mt-auto">
+                            <a href="#contact" class="block w-full py-3 text-center border border-white/20 text-white hover:bg-white hover:text-royal-green transition-colors uppercase tracking-widest text-xs font-sans">
+                                Discuss V8 Build
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tier 4: Bespoke Interior -->
+                <div class="bg-royal-green border border-white/10 hover:border-royal-gold transition-all duration-500 reveal group flex flex-col overflow-hidden rounded-sm">
+                    <div class="h-48 w-full overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1493238792000-8113da705763?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=800&q=80'" alt="Bespoke Interior" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-royal-dark/40 group-hover:bg-transparent transition-colors duration-500"></div>
+                    </div>
+                    <div class="p-8 flex flex-col flex-grow">
+                        <h4 class="text-2xl font-serif text-white mb-2">Bespoke Interior</h4>
+                        <p class="text-royal-gold font-sans tracking-wider text-sm mb-6">Starting at ₹5,00,000</p>
+                        <p class="text-white/60 font-light text-sm mb-8 leading-relaxed h-20">
+                            A complete cabin overhaul featuring exquisite materials, modern climate control, hand-stitched details, and invisible acoustic systems.
+                        </p>
+                        <ul class="space-y-4 mb-10">
+                            <li class="flex items-start gap-3 text-white/80 font-light text-sm">
+                                <i class="ph ph-check text-royal-gold mt-1"></i> Hand-stitched Nappa Leather
+                            </li>
+                            <li class="flex items-start gap-3 text-white/80 font-light text-sm">
+                                <i class="ph ph-check text-royal-gold mt-1"></i> Integrated Modern Tech
+                            </li>
+                        </ul>
+                        <div class="mt-auto">
+                            <a href="#contact" class="block w-full py-3 text-center border border-white/20 text-white hover:bg-white hover:text-royal-green transition-colors uppercase tracking-widest text-xs font-sans">
+                                Discuss Interior
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tier 5: Custom Mustang -->
+                <div class="bg-royal-green border border-white/10 hover:border-royal-gold transition-all duration-500 reveal group flex flex-col overflow-hidden rounded-sm" style="transition-delay: 100ms;">
+                    <div class="h-48 w-full overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1588127333419-b9d7de223dcf?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://images.unsplash.com/photo-1611821064430-0d402241abe2?auto=format&fit=crop&w=800&q=80'" alt="Custom Mustang" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-royal-dark/40 group-hover:bg-transparent transition-colors duration-500"></div>
+                    </div>
+                    <div class="p-8 flex flex-col flex-grow">
+                        <h4 class="text-2xl font-serif text-white mb-2">Custom Mustang</h4>
+                        <p class="text-royal-gold font-sans tracking-wider text-sm mb-6">Starting at ₹60,00,000</p>
+                        <p class="text-white/60 font-light text-sm mb-8 leading-relaxed h-20">
+                            Track-ready performance wrapped in iconic American muscle. Built with precision to dominate both the racing circuit and the street.
+                        </p>
+                        <ul class="space-y-4 mb-10">
+                            <li class="flex items-start gap-3 text-white/80 font-light text-sm">
+                                <i class="ph ph-check text-royal-gold mt-1"></i> Custom Coilover Suspension
+                            </li>
+                            <li class="flex items-start gap-3 text-white/80 font-light text-sm">
+                                <i class="ph ph-check text-royal-gold mt-1"></i> Modern Disc Brakes
+                            </li>
+                        </ul>
+                        <div class="mt-auto">
+                            <a href="#contact" class="block w-full py-3 text-center border border-white/20 text-white hover:bg-white hover:text-royal-green transition-colors uppercase tracking-widest text-xs font-sans">
+                                Discuss Mustang
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tier 6: The Royal Bespoke -->
+                <div class="bg-royal-green border border-white/10 hover:border-royal-gold transition-all duration-500 reveal group flex flex-col overflow-hidden rounded-sm" style="transition-delay: 200ms;">
+                    <div class="h-48 w-full overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1584345604476-8ec5e12e42dd?auto=format&fit=crop&w=800&q=80" onerror="this.src='https://images.unsplash.com/photo-1586968037064-28ab1c862372?auto=format&fit=crop&w=800&q=80'" alt="The Royal Bespoke" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-royal-dark/40 group-hover:bg-transparent transition-colors duration-500"></div>
+                    </div>
+                    <div class="p-8 flex flex-col flex-grow">
+                        <h4 class="text-2xl font-serif text-white mb-2">The Royal Bespoke</h4>
+                        <p class="text-royal-gold font-sans tracking-wider text-sm mb-6">Starting at ₹85,00,000+</p>
+                        <p class="text-white/60 font-light text-sm mb-8 leading-relaxed h-20">
+                            A ground-up coachbuilt masterpiece with absolutely no compromises, crafted entirely from pure imagination and premium materials.
+                        </p>
+                        <ul class="space-y-4 mb-10">
+                            <li class="flex items-start gap-3 text-white/80 font-light text-sm">
+                                <i class="ph ph-check text-royal-gold mt-1"></i> Custom Fabricated Body
+                            </li>
+                            <li class="flex items-start gap-3 text-white/80 font-light text-sm">
+                                <i class="ph ph-check text-royal-gold mt-1"></i> Hermès-grade Materials
+                            </li>
+                        </ul>
+                        <div class="mt-auto">
+                            <a href="#contact" class="block w-full py-3 text-center border border-white/20 text-white hover:bg-white hover:text-royal-green transition-colors uppercase tracking-widest text-xs font-sans">
+                                Discuss Bespoke
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ✨ AI Architect Section -->
+    <section id="ai-architect" class="py-24 bg-royal-cream overflow-hidden border-t border-royal-gold/10">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12 reveal">
+                <h2 class="font-sans text-royal-gold tracking-[0.2em] text-xs uppercase mb-4">✨ Visionary Assistant</h2>
+                <h3 class="text-4xl md:text-5xl font-serif text-royal-green mb-6">Design Your Dream Build</h3>
+                <p class="text-royal-text/70 font-light text-lg">
+                    Not sure where to begin? Describe your ideal driving experience, aesthetic, or favorite era, and our AI Master Architect will conceptualize a bespoke restomod tailored specifically for you.
+                </p>
+            </div>
+            
+            <div class="bg-white p-8 md:p-12 rounded-sm shadow-xl border border-gray-100 reveal">
+                <div class="mb-6">
+                    <label class="block text-[10px] font-sans tracking-widest uppercase text-royal-green mb-3">Your Vision</label>
+                    <textarea id="aiPrompt" rows="4" class="w-full bg-transparent border border-gray-300 p-4 focus:outline-none focus:border-royal-gold transition-colors text-royal-text font-light resize-none" placeholder="E.g., I want a 1960s British sports car that I can daily drive in modern traffic, with a dark moody aesthetic and an electric engine..."></textarea>
+                </div>
+                
+                <button onclick="generateConcept()" class="w-full py-4 bg-royal-green text-white font-sans text-xs uppercase tracking-widest hover:bg-royal-gold transition-all flex items-center justify-center gap-2 group">
+                    ✨ Architect My Build
+                </button>
+
+                <!-- Loading State -->
+                <div id="aiLoader" class="hidden mt-8 text-center">
+                    <i class="ph ph-spinner-gap animate-spin text-4xl text-royal-gold mx-auto mb-4"></i>
+                    <p class="font-serif italic text-royal-green text-sm">Consulting the archives and conceptualizing your masterpiece...</p>
+                </div>
+
+                <!-- Result Area -->
+                <div id="aiResultArea" class="hidden mt-8 p-8 border border-royal-gold/30 bg-royal-green text-white relative">
+                    <i class="ph ph-crown absolute top-4 right-4 text-royal-gold/20 text-6xl"></i>
+                    <h4 class="font-sans text-royal-gold tracking-widest text-xs uppercase mb-4">Your Bespoke Concept</h4>
+                    <div id="aiResultText" class="font-light text-white/80 text-sm leading-relaxed space-y-4 relative z-10">
+                        <!-- Content injected here -->
+                    </div>
+                    <div class="mt-8 pt-6 border-t border-white/10 flex justify-end relative z-10">
+                        <a href="#contact" class="text-royal-gold text-xs font-sans uppercase tracking-widest hover:text-white transition-colors flex items-center gap-2">
+                            Commission This Build <i class="ph ph-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 bg-royal-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-5 bg-white rounded-sm shadow-2xl overflow-hidden border border-gray-100 reveal">
+                
+                <!-- Left Side: Image of Atelier -->
+                <div class="hidden lg:block lg:col-span-2 relative">
+                    <img src="https://images.unsplash.com/photo-1586968037064-28ab1c862372?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Jaipur Atelier" class="absolute inset-0 w-full h-full object-cover">
+                    <!-- Overlay to make it elegant -->
+                    <div class="absolute inset-0 bg-royal-green/40 mix-blend-multiply"></div>
+                    <div class="absolute bottom-10 left-10 text-white">
+                        <i class="ph ph-map-pin-line text-3xl mb-2 text-royal-gold"></i>
+                        <h4 class="font-serif text-2xl mb-1">Our Atelier</h4>
+                        <p class="font-sans text-sm font-light text-white/80">Jaipur, Rajasthan</p>
+                    </div>
+                </div>
+
+                <!-- Right Side: Contact Info & Form -->
+                <div class="lg:col-span-3 p-10 md:p-16 relative">
+                    <h2 class="font-sans text-royal-gold tracking-[0.2em] text-xs uppercase mb-4">Consultation</h2>
+                    <h3 class="text-4xl font-serif text-royal-green mb-6">Begin the Journey</h3>
+                    <p class="text-royal-text/70 mb-10 font-light leading-relaxed">
+                        Every great build starts with a conversation. Share your vision with us, and our master craftsmen will guide you through the process of bringing your dream classic to life.
+                    </p>
+
+                    <div class="flex items-center gap-6 mb-10 pb-10 border-b border-gray-200">
+                        <div class="w-12 h-12 rounded-full border border-royal-gold/30 flex items-center justify-center shrink-0 text-royal-gold">
+                            <i class="ph ph-envelope-simple text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-royal-green font-serif text-lg mb-1">Direct Inquiries</h4>
+                            <p class="text-royal-text/60 font-light text-sm">commissions@timelessvintage.com</p>
+                        </div>
+                    </div>
+
+                    <!-- Clean Contact Form -->
+                    <form id="contactForm" class="space-y-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-[10px] font-sans tracking-widest uppercase text-royal-green mb-2">Your Name</label>
+                                <input type="text" class="w-full bg-transparent border-b border-gray-300 px-0 py-2 focus:outline-none focus:border-royal-gold transition-colors text-royal-text font-light" placeholder="Full Name" required>
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-sans tracking-widest uppercase text-royal-green mb-2">Email Address</label>
+                                <input type="email" class="w-full bg-transparent border-b border-gray-300 px-0 py-2 focus:outline-none focus:border-royal-gold transition-colors text-royal-text font-light" placeholder="your@email.com" required>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-[10px] font-sans tracking-widest uppercase text-royal-green mb-2">Vehicle of Interest (Make/Model)</label>
+                            <input type="text" class="w-full bg-transparent border-b border-gray-300 px-0 py-2 focus:outline-none focus:border-royal-gold transition-colors text-royal-text font-light" placeholder="e.g., 1969 Jaguar E-Type" required>
+                        </div>
+
+                        <div>
+                            <label class="block text-[10px] font-sans tracking-widest uppercase text-royal-green mb-2">Project Vision</label>
+                            <textarea rows="3" class="w-full bg-transparent border-b border-gray-300 px-0 py-2 focus:outline-none focus:border-royal-gold transition-colors text-royal-text font-light resize-none" placeholder="Describe your ideal restomod..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-4 bg-royal-green text-white font-sans text-xs uppercase tracking-widest hover:bg-royal-gold transition-all mt-4 flex items-center justify-center gap-2 group">
+                            Send Inquiry <i class="ph ph-arrow-right group-hover:translate-x-1 transition-transform"></i>
+                        </button>
+                        <p id="formStatus" class="hidden text-royal-gold text-sm text-center mt-2 font-serif italic">Your inquiry has been received. We shall contact you shortly.</p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Minimal Elegant Footer -->
+    <footer class="bg-royal-green py-16 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col items-center text-center">
+                <!-- Footer Logo -->
+                <div class="w-16 h-16 mb-4">
+                    <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full opacity-80">
+                        <circle cx="50" cy="50" r="46" stroke="#D4AF37" stroke-width="2" />
+                        <path d="M38 32L42 22L50 27L58 22L62 32H38Z" fill="#D4AF37" />
+                        <text x="50%" y="64%" dominant-baseline="middle" text-anchor="middle" font-family="Playfair Display" font-weight="700" font-size="32" fill="#D4AF37">TV</text>
+                    </svg>
+                </div>
+                <h2 class="font-serif font-semibold text-2xl tracking-[0.25em] text-white mb-2 uppercase">TIMELESS VINTAGE</h2>
+                <p class="text-[10px] tracking-[0.3em] text-royal-gold uppercase mb-8 opacity-60">Puraani Rooh. Naya Dil.</p>
+                
+                <div class="flex space-x-8 mb-10">
+                    <a href="#" class="text-white/50 hover:text-royal-gold transition-colors"><i class="ph ph-instagram-logo text-2xl"></i></a>
+                    <a href="#" class="text-white/50 hover:text-royal-gold transition-colors"><i class="ph ph-youtube-logo text-2xl"></i></a>
+                    <a href="#" class="text-white/50 hover:text-royal-gold transition-colors"><i class="ph ph-pinterest-logo text-2xl"></i></a>
+                </div>
+
+                <div class="text-xs font-sans text-white/40 tracking-widest uppercase space-x-6">
+                    <a href="#" class="hover:text-white transition-colors">Privacy</a>
+                    <span>|</span>
+                    <a href="#" class="hover:text-white transition-colors">Terms</a>
+                    <span>|</span>
+                    <span>&copy; 2026 Timeless Vintage. By Tanupriya Regar.</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Elegant Navbar Scrolled State
+        const navbar = document.getElementById('navbar');
+        const navText = document.getElementById('nav-logo-text');
+        const navItems = document.querySelectorAll('.nav-item');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-white/95', 'backdrop-blur-md', 'shadow-sm', 'border-b-0', 'py-4');
+                navbar.classList.remove('bg-transparent', 'py-6');
+                navText.classList.remove('text-white');
+                navText.classList.add('text-royal-green');
+                navItems.forEach(item => {
+                    item.classList.remove('text-white/90');
+                    if(!item.classList.contains('text-white')) item.classList.add('text-royal-text');
+                });
+            } else {
+                navbar.classList.remove('bg-white/95', 'backdrop-blur-md', 'shadow-sm', 'border-b-0', 'py-4');
+                navbar.classList.add('bg-transparent', 'py-6');
+                navText.classList.add('text-white');
+                navText.classList.remove('text-royal-green');
+                navItems.forEach(item => {
+                    item.classList.add('text-white/90');
+                    item.classList.remove('text-royal-text');
+                });
+            }
+        });
+
+        // Mobile Menu Toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Scroll Reveal Animation (Smooth fade up)
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        reveal(); // Trigger on load
+
+        // Elegant Form Submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = this.querySelector('button[type="submit"]');
+            const status = document.getElementById('formStatus');
+            
+            btn.innerHTML = '<i class="ph ph-spinner animate-spin"></i> Processing...';
+            
+            setTimeout(() => {
+                this.reset();
+                btn.innerHTML = 'Send Inquiry <i class="ph ph-arrow-right"></i>';
+                status.classList.remove('hidden');
+                setTimeout(() => status.classList.add('hidden'), 5000);
+            }, 1500);
+        });
+
+        // ✨ Gemini API LLM Integration
+        const apiKey = "";
+
+        async function fetchWithRetry(url, options, maxRetries = 5) {
+            let retries = 0;
+            let delay = 1000;
+            while (retries < maxRetries) {
+                try {
+                    const response = await fetch(url, options);
+                    if (!response.ok) {
+                        if (response.status === 429 || response.status >= 500) {
+                            throw new Error(`HTTP error! status: ${response.status}`);
+                        }
+                        return response;
+                    }
+                    return response;
+                } catch (error) {
+                    retries++;
+                    if (retries >= maxRetries) throw error;
+                    await new Promise(res => setTimeout(res, delay));
+                    delay *= 2;
+                }
+            }
+            throw new Error("Max retries reached");
+        }
+
+        async function generateConcept() {
+            const promptInput = document.getElementById('aiPrompt').value.trim();
+            if (!promptInput) return;
+
+            const loader = document.getElementById('aiLoader');
+            const resultArea = document.getElementById('aiResultArea');
+            const resultText = document.getElementById('aiResultText');
+
+            // Show loading UI
+            loader.classList.remove('hidden');
+            resultArea.classList.add('hidden');
+
+            // System Instructions to act as a Master Coachbuilder
+            const systemInstruction = "You are an elite master automotive restomod architect working for 'Timeless Vintage', a luxury coachbuilder in Jaipur. The user will describe their dream car, aesthetic, or vibe. Propose a specific vintage car model, a modern engine swap (or EV conversion), bespoke interior materials, and a sophisticated exterior paint finish. Keep it highly elegant, aristocratic, and under 150 words. Format the response with HTML tags (like <b>, <br>, <ul>, <li>) for beautiful display in a dark-themed div. Do not use markdown backticks in the final output.";
+
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+            const payload = {
+                contents: [{ parts: [{ text: promptInput }] }],
+                systemInstruction: { parts: [{ text: systemInstruction }] }
+            };
+
+            try {
+                const response = await fetchWithRetry(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) {
+                    throw new Error("Unable to generate concept at this time.");
+                }
+
+                const data = await response.json();
+                const generatedHTML = data.candidates?.[0]?.content?.parts?.[0]?.text;
+
+                if (generatedHTML) {
+                    resultText.innerHTML = generatedHTML;
+                    loader.classList.add('hidden');
+                    resultArea.classList.remove('hidden');
+                } else {
+                    throw new Error("No response generated.");
+                }
+            } catch (error) {
+                console.error("Gemini API Error:", error);
+                resultText.innerHTML = "<p class='text-red-400'>We apologize, but our Master Architect is currently indisposed. Please try again later.</p>";
+                loader.classList.add('hidden');
+                resultArea.classList.remove('hidden');
+            }
+        }
+    </script>
+</body>
+</html>
